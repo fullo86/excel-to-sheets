@@ -1,0 +1,9 @@
+# Keputusan teknis
+
+- Pengunjung dapat mengunggah tanpa akun. Hanya pengelola yang menyetujui OAuth sekali melalui program lokal. Google Picker memberi aplikasi akses drive.file ke folder lama yang dipilih pengelola tanpa meminta akses penuh ke Drive.
+- Folder dan kredensial sumber daya ditetapkan di server. API menolak properti folder dari browser. File dibuat atas nama akun pengelola, memakai kuotanya dan diwarisi izin folder tujuannya. Pengunjung tidak mendapat daftar file folder. Aplikasi memberi izin siapa pun dengan link sebagai editor per file setelah impor.
+- Inisiasi membuat bukti unggah acak 256 bit. Hanya hash yang tersimpan pada appProperties Drive. Finalisasi memeriksa hash, folder, status sampah dan MIME sebelum memberi akses. Bukti dan URL sesi hanya disimpan di memori tab selama upload. Riwayat publik hanya lokal pada perangkat.
+- Byte file dikirim browser ke sesi resumable Drive. Server meneruskan Origin, browser memeriksa dukungan sebelum mengirim byte. Saat CORS gagal sebelum transfer, fallback maksimum 4 MiB memakai server. Tidak ada fallback di tengah transfer yang berpotensi membuat duplikat. Saat tab terbuka, status probe dan Range digunakan untuk melanjutkan.
+- Upstash memberlakukan batas per IP dan global lintas instance Vercel. Default 10 inisiasi dan 30 finalisasi per IP per menit, masing-masing 100 dan 300 secara global. Fallback dihitung sebagai inisiasi. Di lokal pembatas menggunakan memori. File input tidak dicatat dalam log.
+- Endpoint OAuth setup hanya berjalan di mesin lokal, memakai state dan PKCE. Token akses sementara diperlukan oleh Google Picker di browser pengelola saat setup. Situs publik tidak menyertakan endpoint itu dan tidak menyampaikan token Drive kepada pengunjung.
+- SheetJS bekerja di worker. Sampel dibatasi pada 20 baris dan 64 kolom. Format dan hasil formula ditentukan konverter Google Drive, macro tidak disertakan.
